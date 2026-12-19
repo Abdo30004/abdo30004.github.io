@@ -72,12 +72,12 @@ export const PIPELINE_STAGES = [
   {
     title: "CYBER_SECURITY_INSTRUCTOR",
     status: "SUCCESS",
-    desc: "Code and Sens - Red/Blue team training (Ended Sep 2026)."
+    desc: "Code and Sens - Red/Blue team training."
   },
   {
     title: "VICE_PRESIDENT",
     status: "SUCCESS",
-    desc: "MicroClub USTHB - Managed open-source teams (Ended Oct 2026)."
+    desc: "MicroClub USTHB - Managed open-source teams."
   },
   {
     title: "CODE213_CYBER_INSTRUCTOR",
