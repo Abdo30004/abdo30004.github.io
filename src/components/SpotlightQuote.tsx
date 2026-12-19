@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
 type Lang = "en" | "ar" | "fr" | "es" | "de";
@@ -38,27 +38,29 @@ const QUOTES: Record<Lang, { text: string, author: string, fontClass: string, di
   }
 };
 
+function subscribeLanguage(callback: () => void) {
+  window.addEventListener("languagechange", callback);
+  return () => window.removeEventListener("languagechange", callback);
+}
+
+function getClientLanguage(): Lang {
+  const userLang = navigator.language.toLowerCase();
+  if (userLang.startsWith("ar")) return "ar";
+  if (userLang.startsWith("fr")) return "fr";
+  if (userLang.startsWith("es")) return "es";
+  if (userLang.startsWith("de")) return "de";
+  return "en";
+}
+
 export function SpotlightQuote() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [opacity, setOpacity] = useState(0);
-  const [lang, setLang] = useState<Lang>("en");
+  const lang = useSyncExternalStore<Lang>(
+    subscribeLanguage,
+    getClientLanguage,
+    () => "en"
+  );
   const divRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // Detect browser language on the client side
-    const userLang = navigator.language.toLowerCase();
-    if (userLang.startsWith("ar")) {
-      setLang("ar");
-    } else if (userLang.startsWith("fr")) {
-      setLang("fr");
-    } else if (userLang.startsWith("es")) {
-      setLang("es");
-    } else if (userLang.startsWith("de")) {
-      setLang("de");
-    } else {
-      setLang("en");
-    }
-  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!divRef.current) return;

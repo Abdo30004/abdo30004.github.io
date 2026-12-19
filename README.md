@@ -2,7 +2,7 @@
 
 A highly interactive, visually striking portfolio designed specifically to mirror the environments of Cybersecurity, DevOps, and Infrastructure engineering.
 
-Built with **Next.js 15 (App Router)**, **React**, **Tailwind CSS v4**, and **Framer Motion**.
+Built with **Next.js 16 (App Router)**, **React**, **Tailwind CSS v4**, and **Framer Motion**.
 
 ## 🌐 Live Site
 👉 **[abdo30004.github.io](https://abdo30004.github.io/)**

@@ -30,19 +30,23 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
 
   useEffect(() => {
     let currentLine = 0;
+    let completeTimeout: ReturnType<typeof setTimeout> | undefined;
     const interval = setInterval(() => {
       if (currentLine < BOOT_SEQUENCE.length) {
         setVisibleLines((prev) => prev + 1);
         currentLine++;
       } else {
         clearInterval(interval);
-        setTimeout(() => {
+        completeTimeout = setTimeout(() => {
           onComplete();
         }, 1200); // slightly longer pause before resolving
       }
-    }, 150); 
+    }, 150);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (completeTimeout) clearTimeout(completeTimeout);
+    };
   }, [onComplete]);
 
   return (

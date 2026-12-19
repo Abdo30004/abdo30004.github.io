@@ -19,10 +19,10 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "Yahiaoui Abderrahmane | Security & Infrastructure",
-  description: "Cyber Security Master's Student & Instructor | Infrastructure, DevOps, and Automation Developer",
+  description: "Cyber Security Master's Student, Instructor at Code213 & Algerian Auto-Entrepreneur | Infrastructure, DevOps, and Web Automation Developer",
   openGraph: {
     title: "Yahiaoui Abderrahmane | Security & Infrastructure",
-    description: "Cyber Security Master's Student & Instructor | Infrastructure, DevOps, and Web Automation Developer",
+    description: "Cyber Security Master's Student, Instructor at Code213 & Algerian Auto-Entrepreneur | Infrastructure, DevOps, and Web Automation Developer",
     url: "https://abdo30004.github.io/",
     siteName: "Yahiaoui Abderrahmane - Portfolio",
     images: [
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Yahiaoui Abderrahmane | Security & Infrastructure",
-    description: "Cyber Security Master's Student & Instructor | Infrastructure, DevOps, and Automation Developer",
+    description: "Cyber Security Master's Student, Instructor at Code213 & Algerian Auto-Entrepreneur | Infrastructure, DevOps, and Web Automation Developer",
     images: ["https://abdo30004.github.io/og-image.jpg"],
   },
 };

@@ -3,11 +3,11 @@
 import { 
   Terminal, Server, 
   Mail, Cpu, GitMerge, CheckCircle2, Loader2, CircleDashed,
-  Code2, Database, Cloud, Shield, Network, ShieldAlert, Flag, BrainCircuit, Bot, ExternalLink
+  Code2, Database, Cloud, Shield, Network, Flag, BrainCircuit, Bot, ExternalLink
 } from "lucide-react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
 import NetworkBackground from "@/components/NetworkBackground";
@@ -22,7 +22,7 @@ import {
   SiTypescript, SiJavascript, SiPython, SiRust, SiC, 
   SiExpress, SiNestjs, SiFastapi, SiFlask, 
   SiDocker, SiKubernetes, SiTerraform, SiGooglecloud, SiGithubactions, SiNginx, SiGrafana,
-  SiOwasp, SiHackthebox, SiWireshark,
+  SiOwasp, SiWireshark,
   SiReact, SiTraefikproxy, SiPostgresql,
   SiRedis, SiMongodb, SiPuppeteer, SiCheerio
 } from "react-icons/si";
@@ -72,18 +72,32 @@ const SKILL_ICONS: Record<string, React.ElementType> = {
   "Backend": Database
 };
 
-export default function Home() {
-  const [showSplash, setShowSplash] = useState(true);
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
-    if (sessionStorage.getItem("boot_sequence_played")) {
-      setShowSplash(false);
-    }
-  }, []);
+function getSplashPlayed() {
+  try {
+    return sessionStorage.getItem("boot_sequence_played") === "true";
+  } catch {
+    return false;
+  }
+}
+
+export default function Home() {
+  const hasPlayedSplash = useSyncExternalStore(
+    emptySubscribe,
+    getSplashPlayed,
+    () => false
+  );
+  const [splashDismissed, setSplashDismissed] = useState(false);
+  const showSplash = !hasPlayedSplash && !splashDismissed;
 
   const handleSplashComplete = () => {
-    sessionStorage.setItem("boot_sequence_played", "true");
-    setShowSplash(false);
+    try {
+      sessionStorage.setItem("boot_sequence_played", "true");
+    } catch {
+      // Ignore storage errors (e.g. restricted browser contexts)
+    }
+    setSplashDismissed(true);
   };
 
   return (
@@ -261,7 +275,7 @@ export default function Home() {
         className="pt-8 pb-4 text-center"
       >
         <p className="font-mono text-xs text-slate-500">
-          // END OF TRANSMISSION // 2026 // Y.A.
+          {"// END OF TRANSMISSION // 2026 // Y.A."}
         </p>
       </motion.footer>
     </main>

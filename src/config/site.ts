@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Yahiaoui Abderrahmane",
-  role: "Cyber Security Master's Student & Instructor",
+  role: "Cyber Security Master's Student, Instructor & Algerian Auto-Entrepreneur",
   description: "Specializing in infrastructure security, backend microservices, and orchestrating robust deployment pipelines.",
   location: "ALGIERS_DZ",
   email: "yahiaoui.abderrahmane.pro@gmail.com",
@@ -70,14 +70,24 @@ export const PIPELINE_STAGES = [
     desc: "Architected MCTF 5.0 & CTF El Djazaïr."
   },
   {
-    title: "VICE_PRESIDENT",
-    status: "RUNNING",
-    desc: "MicroClub USTHB - Managing open-source teams."
+    title: "CYBER_SECURITY_INSTRUCTOR",
+    status: "SUCCESS",
+    desc: "Code and Sens - Red/Blue team training (Ended Sep 2026)."
   },
   {
-    title: "CYBER_SECURITY_INSTRUCTOR",
+    title: "VICE_PRESIDENT",
+    status: "SUCCESS",
+    desc: "MicroClub USTHB - Managed open-source teams (Ended Oct 2026)."
+  },
+  {
+    title: "CODE213_CYBER_INSTRUCTOR",
     status: "RUNNING",
-    desc: "Red/Blue team training at Code and Sens."
+    desc: "Code213 - Teaching Cybersecurity Fundamentals, DevSecOps & Security by Design."
+  },
+  {
+    title: "AUTO_ENTREPRENEUR",
+    status: "RUNNING",
+    desc: "Active Algerian Auto-Entrepreneur."
   },
   {
     title: "MSc_CYBER_SECURITY",
